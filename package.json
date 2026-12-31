@@ -1,0 +1,44 @@
+{
+  "name": "intraday-aviary",
+  "version": "0.1.0",
+  "description": "Paper-first lab of NSE intraday trading bots on Zerodha Kite, with replays and an honest record of what failed",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shwetd19/intraday-aviary.git"
+  },
+  "keywords": [
+    "trading",
+    "nse",
+    "zerodha",
+    "kite",
+    "algo-trading",
+    "backtesting",
+    "paper-trading",
+    "research"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "private": false,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node --import ./tests/register.mjs --test tests/trader.test.ts tests/breakout.test.ts tests/momentum.test.ts tests/momentumLive.test.ts tests/db.test.ts",
+    "backtest": "node --import ./tests/register.mjs scripts/backtest.ts"
+  },
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "next": "^15.5.28",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}
