@@ -1,0 +1,11 @@
+name: Bot idea or study
+description: Propose a new bird, a replay or a negative result
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: The idea in one paragraph }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Evidence so far, description: "Days, green days, net of charges and slippage. Negative results are welcome." }
+  - type: input
+    attributes: { label: Suggested bird name }

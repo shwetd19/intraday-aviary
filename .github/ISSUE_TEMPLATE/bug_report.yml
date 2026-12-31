@@ -1,0 +1,16 @@
+name: Bug report
+description: Something is broken or a bot behaved wrongly
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Never paste API keys, tokens, account details or your server IP. If real orders were involved, say so, but do not post your trade history."
+  - type: textarea
+    attributes: { label: What happened, description: What did you expect instead? }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Steps to reproduce }
+  - type: input
+    attributes: { label: Bot id and mode (paper / live) }
+  - type: textarea
+    attributes: { label: Relevant log lines (redacted) }
