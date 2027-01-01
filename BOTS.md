@@ -22,8 +22,8 @@ sample", not as a forecast; see [LEARNINGS.md](LEARNINGS.md) for how much to tru
 
 - **Falcon.** In a 123-day test over every liquid stock its entries were about flat gross (within a few hundredths of a percent per trade either side of zero, depending on the exit) and lost after
   costs. Its "swap the weakest trade for a new signal" feature lost money on every day it was used and is off by default.
-- **Owl.** The one survivor of the 123-day test: +0.27% net per trade (711 trades, t = 3.2). Fragile: about zero at 0.2% slippage per side or
-  when entered 10 minutes late, and 5 of 5 trades lost on one gap-up-and-keep-rising day.
+- **Owl.** Passed the 123-day test it was found on (+0.27% net per trade, 711 trades, t = 3.2), then lost on months no earlier test had used
+  (-0.34% per trade, 1,821 trades, t = -2.9, Jan 7 - Jun 22 2026). Past tests do not show a lasting profit. It is a paper test.
 - **Heron vs Magpie.** The order-book check kept Heron out of several large movers the discretionary trader who inspired it was buying. Whether it
   adds value is still open; both are about 0% gross over 123 days.
 - **Lark.** The least bad no-book variant in the 125-day replay (-0.16% per trade vs -0.21%). Still negative.

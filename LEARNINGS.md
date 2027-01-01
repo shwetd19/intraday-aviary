@@ -11,8 +11,9 @@ how much each lesson cost. Numbers are net of charges unless marked gross. Dates
 2. **Almost no entry has an edge.** 34 entry rules x 10 exit rules on 1,632 stocks x 123 days (`scripts/edge-study.mjs`): top gainers, volume
    spikes, opening-range breakouts, yesterday's-high breaks, pullbacks and a discretionary trader's pattern (up 5%+, up another 1% in 5 minutes,
    at the high; 5,683 cases) were all about zero before costs.
-3. **The one survivor is fragile.** Gap fade (Owl): +0.27% net per trade over 711 trades (t = 3.2), but about zero at 0.2% slippage per side,
-   about zero if entered 10 minutes late, and about zero without its best 5% of trades.
+3. **The one survivor failed on new data.** Gap fade (Owl) made +0.27% net per trade over 711 trades (t = 3.2) on the 123 days it was found on.
+   With the rules fixed first, it then **lost 0.34% per trade over 1,821 trades (t = -2.9)** on Jan 7 - Jun 22, months no earlier test had used.
+   It was already fragile: about zero at 0.2% slippage per side, if entered 10 minutes late, or without its best 5% of trades.
 4. **Single days lie, in both directions.** The same bot made +₹1,919 on one day and -₹41 on another; the "best exit rule" on one day was the
    *worst* on the next (`scripts/exit-study.mjs`). Judge on many days, count each day once, and require it to beat a random-entry control.
 5. **The screener list is hindsight.** On one day 147 stocks crossed +4%. The 46 that ended 6%+ up (the list you see after the close) gained
@@ -33,7 +34,7 @@ how much each lesson cost. Numbers are net of charges unless marked gross. Dates
   recovered and multiplied the count (Wren): -18,830 over 12 days. Percent stops with a trailing stop did better.
 - **Order-book imbalance carries almost no information after charges** on a retail feed (about one snapshot a second, 0.24 s late). It is fine as
   a risk exit, not as an entry filter. Whether Heron's book check adds value is still open.
-- **Short squeezes happen.** Shorts on stocks already down 7%+ lost almost every day in replay; shorts on gap-ups were the only winning idea.
+- **Short squeezes happen.** Shorts on stocks already down 7%+ lost almost every day in replay; shorts on gap-ups looked like the one winning idea, then lost on unseen months.
 - **Surviving a loss limit is a feature.** A per-bot loss limit that flattens the bot and then continues as paper caps a bad day without ending
   the experiment.
 
@@ -77,7 +78,6 @@ These cost real time. Most apply to anyone building on Kite Connect.
 ## What is still open
 
 - Does the order-book check (Heron vs Magpie) help or hurt on live data? Needs weeks of days.
-- Is Owl's edge real out of sample, with fills at the 09:20 candle's open?
 - Can anything cut the trade count by half without cutting the winners? (Cap, 3% entry threshold, one entry per stock: all small, all still negative.)
 - Is there any regime filter (market breadth, gap-up days) that separates days these bots earn from days they give it back?
 
