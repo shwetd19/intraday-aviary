@@ -11,7 +11,7 @@ Limits: candles only, so the live "bulk buying" order-book check is not tested; 
    top gainers, and a discretionary trader's pattern (5%+ up, +1% in 5 min, at the high; 5,683 cases) all average about 0% or less BEFORE the ~0.21% costs.
 2. Why the screener list misleads: on Dec 17, 147 stocks crossed +4%. The 46 that finished 6%+ up (the list seen after the close) gained another
    +3.5% on average from there; the other 101 lost 1.0%. On most days the two groups together average below zero.
-3. **One survivor: gap fade.** Open 3%+ above yesterday's close, price at 09:20 below the open, Rs 50 lakh+ traded -> short, 2% trail (1% after +5%).
+3. **One survivor here: gap fade (it later failed on unseen months, see Dec 31 at the end).** Open 3%+ above yesterday's close, price at 09:20 below the open, Rs 50 lakh+ traded -> short, 2% trail (1% after +5%).
    Net of charges and 0.05% slippage each way: +0.27% per trade (711 trades, t 3.2); older months +0.30%, newer +0.23%; data not looked at before
    (mostly Jun 22 - Aug 19) +0.21% (225 trades, t 1.3). Only stocks with intraday allowed: +0.29% (609).
    It is fragile: at 0.1% slippage +0.18%, at 0.2% -0.02%; entering 10 minutes late +0.04%; without the best 5% of trades 0.00%. July lost, November was flat.
@@ -113,3 +113,10 @@ Conclusion: two green paper days are not borne out by 125 days. No version of th
 
 ### Dec 24: fewer trades per day (scripts/select-study.mjs, same 125 days)
 Taking only the FIRST N trades of each day: N=3 -0.13%/trade, N=5 -0.11% (about -Rs 30/day vs -739 unfiltered, 2nd half -0.02%), N=8 -0.14%, N=12 -0.17%, N=20 -0.19%. Ranking by last-minute value (hindsight) was no better (-0.14%). Stricter volume or move thresholds barely helped (-0.16% to -0.26%). So the gain is from paying fewer charges, not from picking better trades; still slightly negative. Shipped as paper bot finch (cap 5 trades/day).
+
+## Dec 31: gap fade on months nobody had looked at
+Data: 1,503 stocks, every minute, Jan 6 - Dec 31 2026. Rules fixed before the run. Net of charges and 0.05% slippage each way.
+
+**Gap fade does not hold up.** Jan 7 - Jun 22 (new): **-0.34% a trade, t -2.9, 1,821 trades**. Jun 23 - Dec 17 (where it was found): +0.28%.
+From Dec 18: -0.31% (37 trades). Good months were Aug, Sep and Oct only.
+Limits: not filtered to stocks with intraday allowed (that list is not kept for past days). The script for this run is not in this repo yet.

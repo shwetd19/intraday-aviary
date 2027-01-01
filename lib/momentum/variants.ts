@@ -16,9 +16,10 @@ export type Variant = { name: string; title: string; about: string; cfg: () => M
 
 export const VARIANTS: Variant[] = [
   {
-    // 123 days, stocks with intraday allowed: +0.29% per trade after charges and 0.05% slippage (609 trades), about zero at 0.15% slippage.
+    // Looked good on the 123 days it was found on (+0.28% a trade) but lost on the earlier months nobody had looked at (-0.34%, Jan - Jun 2026).
+    // See analysis/EDGE_STUDY.md, Dec 31.
     name: "owl", title: "Owl (gap fade)",
-    about: "Once a day at 09:20: shorts up to 5 stocks that opened 3%+ above yesterday's close and are already falling, the most traded first. Buys back 2% above the lowest price since (1% once 5% in profit) or at 15:10. The only idea that stayed positive after costs in a 123-day test, but only just: it needs good fills. Needs the bot to be running and logged in at 09:20, otherwise it skips the day.",
+    about: "Once a day at 09:20: shorts up to 5 stocks that opened 3%+ above yesterday's close and are already falling, the most traded first. Buys back 2% above the lowest price since (1% once 5% in profit) or at 15:10. It made money from August to October 2026 but lost from January to June, so past tests do not show a lasting profit. Needs the bot to be running and logged in at 09:20, otherwise it skips the day.",
     cfg: () => ({ ...mcfg(), longs: false, shorts: true, maxPositions: 5, entryFrom: 9 * 60 + 20, entryTo: 9 * 60 + 24, maxEntriesPerStock: 1, tightAfterPct: 5, tightTrailPct: 1, gapMinPct: 3 }),
   },
   {

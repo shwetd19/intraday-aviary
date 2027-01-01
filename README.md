@@ -18,7 +18,7 @@ after a few days the dashboard shows which rule actually pays.
 | Bot | Idea in one line | Status |
 |---|---|---|
 | 🦅 **Falcon** | Dives on a 5-minute candle that closes above the day's high on 5x normal volume | active (paper) |
-| 🦉 **Owl** | At 09:20, shorts stocks that gapped up 3%+ and are already falling | active, the only idea that survived the 123-day test, barely |
+| 🦉 **Owl** | At 09:20, shorts stocks that gapped up 3%+ and are already falling | active (paper); passed the 123-day test, then lost on months it had not seen |
 | 🪶 **Heron** | Momentum, but patient: waits for the order book to agree | active |
 | 🐦 **Magpie** | Same as Heron, ignores the order book, grabs every shiny mover | active |
 | 🌅 **Lark** | Magpie, mornings only, longs only | active |
