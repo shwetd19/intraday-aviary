@@ -119,4 +119,4 @@ Data: 1,503 stocks, every minute, Jan 6 - Dec 31 2026. Rules fixed before the ru
 
 **Gap fade does not hold up.** Jan 7 - Jun 22 (new): **-0.34% a trade, t -2.9, 1,821 trades**. Jun 23 - Dec 17 (where it was found): +0.28%.
 From Dec 18: -0.31% (37 trades). Good months were Aug, Sep and Oct only.
-Limits: not filtered to stocks with intraday allowed (that list is not kept for past days). The script for this run is not in this repo yet.
+Limits: not filtered to stocks with intraday allowed (that list is not kept for past days). Script: `scripts/holdout-study.mjs` (get the data with `scripts/fetch-minute.mjs 6`).
