@@ -1,0 +1,16 @@
+name: Improvement
+description: Something in the dashboard, docs, scripts or setup could be better
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: "What would you improve, and why?"
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: "Would you like to work on it?"
+      options:
+        - "I would like to"
+        - "I would like to, with some guidance"
+        - "Just suggesting"

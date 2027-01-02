@@ -3,3 +3,6 @@ contact_links:
   - name: Security issue
     url: https://github.com/shwetd19/intraday-aviary/security/advisories/new
     about: Report vulnerabilities privately, not as a public issue.
+  - name: Question or help getting started
+    url: https://github.com/shwetd19/intraday-aviary/discussions
+    about: Ask here. No question is too basic.
