@@ -25,6 +25,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "demo": "node scripts/demo.mjs",
     "test": "node --import ./tests/register.mjs --test tests/trader.test.ts tests/breakout.test.ts tests/momentum.test.ts tests/momentumLive.test.ts tests/db.test.ts",
     "backtest": "node --import ./tests/register.mjs scripts/backtest.ts"
   },
