@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Quick start fixed: the bots only start with `AUTO_TRADER=true`, which the README did not say.
+- README and contributor guide rewritten for newcomers; the bug report form works again; an improvement form added.
+
 ## 0.1.0 - 2027-01-02
 
 First tagged version.
