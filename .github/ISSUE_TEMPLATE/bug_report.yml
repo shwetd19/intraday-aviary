@@ -6,11 +6,17 @@ body:
     attributes:
       value: "Never paste API keys, tokens, account details or your server IP. If real orders were involved, say so, but do not post your trade history."
   - type: textarea
-    attributes: { label: What happened, description: What did you expect instead? }
-    validations: { required: true }
+    attributes:
+      label: "What happened?"
+      description: "And what did you expect instead?"
+    validations:
+      required: true
   - type: textarea
-    attributes: { label: Steps to reproduce }
+    attributes:
+      label: "Steps to reproduce"
   - type: input
-    attributes: { label: Bot id and mode (paper / live) }
+    attributes:
+      label: "Bot id and mode (demo / paper / live)"
   - type: textarea
-    attributes: { label: Relevant log lines (redacted) }
+    attributes:
+      label: "Relevant log lines (redacted)"

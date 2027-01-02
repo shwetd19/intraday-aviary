@@ -1,16 +1,59 @@
 # Intraday Aviary
 
-**An open, paper-first lab for NSE intraday trading bots on Zerodha Kite, with a flock of named bots, 125 days of replays, and an honest record of what did and did not work.**
+**Seven trading bots watch the Indian stock market side by side, on paper money, so you can see which ideas survive real costs. Most don't, and we publish that too.**
 
 [![CI](https://github.com/shwetd19/intraday-aviary/actions/workflows/ci.yml/badge.svg)](https://github.com/shwetd19/intraday-aviary/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/shwetd19/intraday-aviary)](https://github.com/shwetd19/intraday-aviary/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
+[![Good first issues](https://img.shields.io/github/issues/shwetd19/intraday-aviary/good%20first%20issue?label=good%20first%20issues&color=7057ff)](https://github.com/shwetd19/intraday-aviary/labels/good%20first%20issue)
 
-> **Read this first.** After testing 1,632 stocks over 123 trading days, almost every "buy the mover" idea averaged about 0% *before* costs
-> and about −0.2% per trade *after* them. Nothing in this repo is a proven money-maker. The value here is the **machinery** (live feed, paper
-> bots, a hardened real-order path, replays) and the **evidence** ([LEARNINGS.md](LEARNINGS.md)), so you can test your own idea quickly and honestly.
-> This is not financial advice. See the [disclaimer](#disclaimer).
+[Try the demo](#try-it-in-two-minutes) · [What we found](#what-we-found-so-far) · [Contribute](#contribute) · [Ask a question](https://github.com/shwetd19/intraday-aviary/discussions) · [Run it on live prices](#quick-start-paper-10-minutes)
 
-## What is in the aviary
+![The dashboard in demo mode: seven paper bots, their profit through the day and their running totals](docs/dashboard-demo.png)
+
+*Demo mode, with invented stocks and random trades.*
+
+## Try it in two minutes
+
+No Zerodha account, no API keys, no money. You need Node 22+.
+
+```bash
+git clone https://github.com/shwetd19/intraday-aviary.git
+cd intraday-aviary
+npm ci
+npm run demo              # then open http://127.0.0.1:3101
+```
+
+## What we found so far
+
+Tested on 1-minute candles of 1,500+ NSE stocks over 123 or more trading days, after charges and slippage:
+
+| Idea | Result per trade |
+|---|---|
+| Buy what is shooting up, or short what is falling (34 entry rules x 10 exits) | about 0% before costs, **about -0.2% after** |
+| Short the stocks that gapped up 3%+ (Owl) | +0.27% on the days it was found on, then **-0.34% on months it had not seen** |
+| Stop after the first five trades of the day (Finch) | -0.21% improved to **-0.11%**: fewer charges, not better picks |
+
+Nothing here is a proven money-maker, and nothing here is financial advice. What you get is the **machinery** to test an idea quickly and the
+**evidence** to judge it honestly. The full list of lessons, including the Kite Connect ones that cost us days, is in [LEARNINGS.md](LEARNINGS.md).
+
+## Contribute
+
+**You don't need a Zerodha account or any trading knowledge.** The demo and the whole test suite run without either.
+
+| You like | Start here |
+|---|---|
+| A small first task | [Good first issues](https://github.com/shwetd19/intraday-aviary/labels/good%20first%20issue), each with the file to open and how to check it |
+| Front end (React, Next.js) | The dashboard in `app/`, using `npm run demo` |
+| Systems and reliability | The real-order path and its deliberately unreliable [fake broker](tests/fakeBroker.ts), or [support for another broker](https://github.com/shwetd19/intraday-aviary/labels/broker) |
+| Data and statistics | A new study in `scripts/`, or try to prove one of ours wrong. Negative results are merged too |
+| Trading ideas | [Suggest a bot](https://github.com/shwetd19/intraday-aviary/issues/new?template=bot_idea.yml), and give it a bird name |
+
+[CONTRIBUTING.md](CONTRIBUTING.md) takes you from a clone to a pull request. Not sure where to start?
+[Ask in Discussions](https://github.com/shwetd19/intraday-aviary/discussions). If the project is useful to you, a star helps others find it.
+
+## The bots
 
 Seven bots watch the same live ticks side by side, all in **paper mode by default**. Each differs from its neighbours in a few settings, so
 after a few days the dashboard shows which rule actually pays.
@@ -36,19 +79,6 @@ Most retail algo projects show a green backtest. This one is built the other way
 - **The real-order path is defended.** Exchange-side stop orders that trail, a software stop behind them, restart recovery, a margin check, a 15:10 square-off, a per-bot loss limit that flattens and drops the bot back to paper, and a profit lock. All tested against a deliberately unreliable fake broker.
 - **Every claim has a script.** `scripts/` holds the replays and studies behind the numbers. Anyone can rerun them on their own data.
 
-## See it first (no Zerodha account)
-
-```bash
-git clone https://github.com/shwetd19/intraday-aviary.git
-cd intraday-aviary
-npm ci
-npm run demo              # then open http://127.0.0.1:3101
-```
-
-![The dashboard in demo mode: seven paper bots, their profit through the day and their running totals](docs/dashboard-demo.png)
-
-The demo uses **invented stocks and random trades**, not real results. It needs Node 22+, uses no Kite keys and cannot place orders.
-
 ## Quick start (paper, 10 minutes)
 
 You need: Node 22+, a Zerodha account, and a [Kite Connect](https://developers.kite.trade/) developer app (paid; market data needs it).
@@ -56,14 +86,14 @@ You need: Node 22+, a Zerodha account, and a [Kite Connect](https://developers.k
 ```bash
 git clone https://github.com/shwetd19/intraday-aviary.git
 cd intraday-aviary
-cp .env.example .env      # fill KITE_API_KEY and KITE_API_SECRET; leave everything else
+cp .env.example .env      # fill KITE_API_KEY and KITE_API_SECRET, and set AUTO_TRADER=true (TRADER_MODE stays paper)
 npm ci
 npm test                  # 80+ tests, no network, no broker needed
 npm run dev               # http://localhost:3000
 ```
 
 In the Kite developer console set the redirect URL to `http://localhost:3000/api/kite/callback`. Open the site, **log in with Zerodha** (the access
-token expires every morning around 06:00 IST, so log in before 09:15), and the bots start on the live feed. Open `/activity` for the flock and
+token expires every morning around 06:00 IST, so log in before 09:15), and the bots start on the live feed (they stay off while `AUTO_TRADER` is `false`). Open `/activity` for the flock and
 `/bots/heron` (or any id from [BOTS.md](BOTS.md)) for one bot.
 
 To run it on a server with HTTPS and a local Postgres: `docker compose up -d --build` (see [deploy/README.md](deploy/README.md)).
@@ -103,11 +133,6 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). The rulebook for Falcon is
 | `analysis/` | written results of those studies |
 | `tests/` | unit and fault-injection tests (`fakeBroker.ts` fails on purpose) |
 | `db/` | optional Postgres schema (also supports Supabase) |
-
-## Contributing
-
-Ideas, replays, new bots and honest negative results are all welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). The one rule: **report net of
-charges, per day, on many days.**
 
 ## Disclaimer
 
