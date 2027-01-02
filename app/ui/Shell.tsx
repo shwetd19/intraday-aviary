@@ -63,6 +63,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
       <main className="wrap">
+        {process.env.NEXT_PUBLIC_DEMO === "1" && <div className="banner warn"><b>Demo.</b> Invented stocks and random trades, not real results.</div>}
         {ov && !ov.tokenSaved && (
           <div className="banner bad"><b>Not logged in to Zerodha on the server.</b> No bot can see prices or trade until you log in. <a href="/api/login">Log in now →</a></div>
         )}

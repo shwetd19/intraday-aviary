@@ -36,6 +36,19 @@ Most retail algo projects show a green backtest. This one is built the other way
 - **The real-order path is defended.** Exchange-side stop orders that trail, a software stop behind them, restart recovery, a margin check, a 15:10 square-off, a per-bot loss limit that flattens and drops the bot back to paper, and a profit lock. All tested against a deliberately unreliable fake broker.
 - **Every claim has a script.** `scripts/` holds the replays and studies behind the numbers. Anyone can rerun them on their own data.
 
+## See it first (no Zerodha account)
+
+```bash
+git clone https://github.com/shwetd19/intraday-aviary.git
+cd intraday-aviary
+npm ci
+npm run demo              # then open http://127.0.0.1:3101
+```
+
+![The dashboard in demo mode: seven paper bots, their profit through the day and their running totals](docs/dashboard-demo.png)
+
+The demo uses **invented stocks and random trades**, not real results. It needs Node 22+, uses no Kite keys and cannot place orders.
+
 ## Quick start (paper, 10 minutes)
 
 You need: Node 22+, a Zerodha account, and a [Kite Connect](https://developers.kite.trade/) developer app (paid; market data needs it).
