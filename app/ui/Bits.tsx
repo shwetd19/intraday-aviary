@@ -32,7 +32,7 @@ export function PositionCard({ p, bot }: { p: PosRow & { bot?: string; botTitle?
 export function TradeCard({ t, open, onToggle, botTitle, bot }: { t: TradeRow; open?: boolean; onToggle?: () => void; botTitle?: string; bot?: string }) {
   const L = t.side === "long";
   const card = (
-    <div className={`item${onToggle ? " open" : ""}`} onClick={onToggle} role={onToggle ? "button" : undefined} aria-expanded={onToggle ? !!open : undefined}>
+    <div className={`item${onToggle ? " open" : ""}`} onClick={onToggle} onKeyDown={onToggle ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) onToggle(); } } : undefined} role={onToggle ? "button" : undefined} tabIndex={onToggle ? 0 : undefined} aria-expanded={onToggle ? !!open : undefined}>
       <div className="h">
         <div><span className="sym">{t.symbol}</span> <span className={`tag ${L ? "l" : "s"}`}>{L ? "buy" : "short"}</span> {t.live && <span className="tag real">real</span>}</div>
         <div className={`num ${tone(t.pnl)}`} style={{ fontWeight: 700, fontSize: 17 }}>{inr(t.pnl, { sign: true })}</div>
